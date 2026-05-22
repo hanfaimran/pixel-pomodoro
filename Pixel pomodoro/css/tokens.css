@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+
+  --color-bg:            #fdf6ee;
+  --color-surface:       #fff8f2;
+  --color-surface-2:     #faeee6;
+
+  --color-text:          #3a2e28;
+  --color-text-mid:      #6b5248;
+  --color-text-soft:     #a8897e;
+
+  --color-accent:        #c96080;   /* dusty rose — primary CTA */
+  --color-accent-soft:   #e0a0b4;   /* colon, lighter accents    */
+  --color-accent-dim:    #f0d0db;   /* borders, dividers         */
+
+  --color-break:         #7c68b8;
+  --color-break-soft:    #b0a0d8;
+  --color-break-dim:     #ddd8f0;
+
+  --color-star:          #f5c842;
+  --color-cloud:         #f0e8e0;
+
+  --color-progress-fill:        #c96080;
+  --color-progress-empty:       #f0d0db;
+  --color-progress-fill-break:  #7c68b8;
+  --color-progress-empty-break: #ddd8f0;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body:  'Nunito', system-ui, sans-serif;
+
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  --shadow-md: 0 2px 12px rgba(58, 46, 40, 0.08);
+
+  --transition-fast:   120ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow:   500ms ease;
+}

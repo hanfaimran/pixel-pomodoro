@@ -1,0 +1,135 @@
+@keyframes colon-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+@keyframes digit-flip {
+  0%   { transform: scaleY(1); }
+  40%  { transform: scaleY(0) translateY(-4px); }
+  60%  { transform: scaleY(0) translateY(4px); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes star-float {
+  0%   { opacity: 0;   transform: translateY(0px) rotate(0deg); }
+  20%  { opacity: 0.7; }
+  50%  { opacity: 0.5; transform: translateY(-8px) rotate(15deg); }
+  80%  { opacity: 0.6; }
+  100% { opacity: 0;   transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0);    opacity: 0; }
+  5%   {                              opacity: 0.35; }
+  90%  {                              opacity: 0.25; }
+  to   { transform: translateX(120vw); opacity: 0; }
+}
+
+@keyframes timer-idle-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+@keyframes sparkle-out {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zzz-rise {
+  0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+  20%  { opacity: 0.8; }
+  80%  { opacity: 0.4; }
+  100% { opacity: 0;   transform: translateY(-20px) scale(1.1); }
+}
+
+@keyframes cat-bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+@keyframes complete-flash {
+  0%   { filter: brightness(1); }
+  25%  { filter: brightness(1.15); }
+  50%  { filter: brightness(1); }
+  75%  { filter: brightness(1.1); }
+  100% { filter: brightness(1); }
+}
+
+.digit.flipping {
+  animation: digit-flip 160ms ease-in-out;
+  transform-origin: center center;
+}
+
+body.state-idle .timer-display,
+body.state-paused .timer-display {
+  animation: timer-idle-pulse 3s ease-in-out infinite;
+}
+
+body.state-running .timer-display {
+  animation: none;
+  opacity: 1;
+}
+
+body.mode-break .pixel-cat {
+  animation: cat-bob 2.4s ease-in-out infinite;
+}
+
+.timer-face.complete-flash {
+  animation: complete-flash 600ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .digit.flipping {
+    animation: none;
+  }
+
+  body.state-idle .timer-display,
+  body.state-paused .timer-display {
+    animation: none;
+    opacity: 0.75;
+  }
+
+  .digit-colon {
+    animation: none !important;
+    opacity: 0.6;
+  }
+}
+@keyframes cat-blink {
+0%,
+44%,
+48%,
+100% {
+opacity: 1;
+transform: scaleY(1);
+}
+
+46% {
+opacity: 0.4;
+transform: scaleY(0.1);
+}
+}
+
+@keyframes cat-float {
+0%,
+100% {
+transform: translateY(0);
+}
+
+50% {
+transform: translateY(-3px);
+}
+}

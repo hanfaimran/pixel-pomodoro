@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<meta
+ name="description"
+ content="A cozy pixel-art focus timer with soft animations and daily session history."
+/>
+
+  <title>Pixel pomodoro</title>
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/decorations.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body id="app-body" class="mode-focus state-idle">
+
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="star star-1">✦</span>
+    <span class="star star-2">✧</span>
+    <span class="star star-3">✦</span>
+    <span class="star star-4">✧</span>
+
+```
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+```
+
+  </div>
+
+  <main class="app-shell">
+
+```
+<header class="app-header">
+
+  <div class="app-logo">
+    <span class="app-name">Pixel pomodoro</span>
+  </div>
+
+  <button
+    id="settings-toggle"
+    class="settings-toggle btn"
+    aria-label="Open settings"
+    aria-expanded="false"
+    aria-controls="settings-panel"
+  >
+    ⚙
+  </button>
+
+</header>
+
+<section
+  id="settings-panel"
+  class="settings-panel"
+  aria-label="Timer settings"
+  aria-hidden="true"
+>
+
+  <div class="settings-inner">
+
+    <div class="setting-row">
+
+      <label class="setting-label" for="focus-slider">
+        focus
+        <span id="focus-value" class="setting-value">25m</span>
+      </label>
+
+      <input
+        id="focus-slider"
+        class="setting-slider"
+        type="range"
+        min="1"
+        max="60"
+        step="1"
+        value="25"
+      />
+
+      <input
+        id="focus-input"
+        class="time-input"
+        type="number"
+        min="1"
+        max="60"
+        value="25"
+      />
+
+    </div>
+
+    <div class="setting-row">
+
+      <label class="setting-label" for="break-slider">
+        break
+        <span id="break-value" class="setting-value">5m</span>
+      </label>
+
+      <input
+        id="break-slider"
+        class="setting-slider"
+        type="range"
+        min="1"
+        max="30"
+        step="1"
+        value="5"
+      />
+
+      <input
+        id="break-input"
+        class="time-input"
+        type="number"
+        min="1"
+        max="30"
+        value="5"
+      />
+
+    </div>
+
+    <p class="settings-note">
+      changes apply on next reset
+    </p>
+
+  </div>
+
+</section>
+
+<section class="timer-section" aria-label="Timer">
+  
+<div id="cat-wrap" class="cat-wrap">
+
+  <div class="zzz-container">
+    <span class="zzz z1">z</span>
+    <span class="zzz z2">z</span>
+    <span class="zzz z3">Z</span>
+  </div>
+
+  <svg
+    class="pixel-cat"
+    width="40"
+    height="40"
+    viewBox="0 0 12 12"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+
+    <rect x="1" y="5" width="10" height="5" fill="#c8b0f0"/>
+    <rect x="2" y="4" width="8" height="1" fill="#c8b0f0"/>
+
+    <rect x="2" y="2" width="8" height="3" fill="#d8c0ff"/>
+    <rect x="2" y="1" width="2" height="2" fill="#d8c0ff"/>
+    <rect x="8" y="1" width="2" height="2" fill="#d8c0ff"/>
+
+    <rect x="3" y="1" width="1" height="1" fill="#f0b0c8"/>
+    <rect x="8" y="1" width="1" height="1" fill="#f0b0c8"/>
+
+    <!-- Awake eyes -->
+    <rect
+      class="cat-eye-left"
+      x="3"
+      y="3"
+      width="1"
+      height="1"
+      fill="#7858b8"
+    />
+
+    <rect
+      class="cat-eye-right"
+      x="8"
+      y="3"
+      width="1"
+      height="1"
+      fill="#7858b8"
+    />
+
+    <rect x="5" y="4" width="2" height="1" fill="#f0b0c8"/>
+
+    <rect x="9" y="7" width="2" height="1" fill="#c8b0f0"/>
+    <rect x="10" y="6" width="1" height="1" fill="#c8b0f0"/>
+
+    <rect x="2" y="9" width="2" height="1" fill="#d8c0ff"/>
+    <rect x="8" y="9" width="2" height="1" fill="#d8c0ff"/>
+
+  </svg>
+
+  <span class="cat-label">locked in</span>
+
+</div>
+  <div class="mode-label-wrap">
+    <span
+      id="mode-label"
+      class="mode-label"
+      aria-live="polite"
+    >
+      focus
+    </span>
+  </div>
+
+  <div class="timer-face">
+
+    <span
+      id="timer-sr"
+      class="sr-only"
+      aria-live="assertive"
+      aria-atomic="true"
+    ></span>
+
+    <div
+      class="timer-display"
+      role="timer"
+      aria-label="Time remaining"
+    >
+
+      <span id="mins-tens" class="digit-group">
+        <span class="digit">2</span>
+      </span>
+
+      <span id="mins-ones" class="digit-group">
+        <span class="digit">5</span>
+      </span>
+
+      <span class="digit-colon">:</span>
+
+      <span id="secs-tens" class="digit-group">
+        <span class="digit">0</span>
+      </span>
+
+      <span id="secs-ones" class="digit-group">
+        <span class="digit">0</span>
+      </span>
+
+    </div>
+
+    <div id="sparkle-burst" class="sparkle-burst">
+
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+      <span class="sparkle s4">✧</span>
+      <span class="sparkle s5">✦</span>
+      <span class="sparkle s6">✧</span>
+
+    </div>
+
+  </div>
+
+  <div class="progress-wrap">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+</section>
+
+<div class="controls-section">
+
+  <button
+    id="btn-start"
+    class="btn btn-primary"
+  >
+    start
+  </button>
+
+  <button
+    id="btn-reset"
+    class="btn btn-secondary"
+  >
+    reset
+  </button>
+
+</div>
+
+<section class="history-section">
+
+  <h2 class="history-heading">
+    today's sessions
+  </h2>
+
+  <p id="history-empty" class="history-empty">
+    no sessions yet ✦
+  </p>
+
+  <ul
+    id="session-list"
+    class="session-list"
+  ></ul>
+
+</section>
+```
+
+  </main>
+
+ 
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

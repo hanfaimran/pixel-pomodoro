@@ -1,0 +1,97 @@
+.star {
+  position: absolute;
+color: rgba(202, 59, 197, 0.922);
+  font-size: 12px;
+  opacity: 0.2;
+  animation: star-float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.star-1 { top: 8%;  left: 6%;   font-size: 10px; animation-delay: 0s;    animation-duration: 5s; }
+.star-2 { top: 14%; right: 8%;  font-size: 14px; animation-delay: 1.2s;  animation-duration: 4s; }
+.star-3 { top: 32%; left: 4%;   font-size: 8px;  animation-delay: 2.4s;  animation-duration: 6s; }
+.star-4 { top: 22%; right: 12%; font-size: 10px; animation-delay: 0.8s;  animation-duration: 5.5s; }
+
+body.mode-break .star {
+  color: var(--color-break-soft);
+  opacity: 0.6;
+}
+
+
+.cloud {
+  position: absolute;
+  border-radius: 40px;
+ background-color: rgba(255, 255, 255, 0.107);
+  opacity: 0.2;
+  animation: cloud-drift linear infinite;
+  pointer-events: none;
+  /* pixelated soft blocky clouds */
+  image-rendering: pixelated;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background-color: inherit;
+  border-radius: inherit;
+}
+
+.cloud-1 {
+  width: 60px; height: 18px;
+  top: 18%; left: -80px;
+  animation-duration: 28s;
+  animation-delay: 0s;
+  opacity: 0;
+}
+.cloud-1::before {
+  width: 28px; height: 14px;
+  top: -10px; left: 10px;
+}
+.cloud-1::after {
+  width: 20px; height: 10px;
+  top: -6px; left: 30px;
+}
+
+.cloud-2 {
+  width: 44px; height: 14px;
+  top: 40%; left: -60px;
+  animation-duration: 36s;
+  animation-delay: -14s;
+  opacity: 0;
+}
+.cloud-2::before {
+  width: 20px; height: 12px;
+  top: -8px; left: 8px;
+}
+.cloud-2::after {
+  width: 14px; height: 8px;
+  top: -4px; left: 22px;
+}
+
+.cloud-3 {
+  width: 36px; height: 12px;
+  top: 62%; left: -50px;
+  animation-duration: 44s;
+  animation-delay: -22s;
+  opacity: 0;
+}
+.cloud-3::before {
+  width: 18px; height: 10px;
+  top: -7px; left: 6px;
+}
+
+.zzz {
+  animation: zzz-rise 3s ease-in-out infinite;
+}
+
+.z1 { font-size: 8px;  animation-delay: 0s;   }
+.z2 { font-size: 10px; animation-delay: 0.8s; }
+.z3 { font-size: 13px; animation-delay: 1.6s; }
+
+.sparkle.s1 { top: -40px; left: -30px; }
+.sparkle.s2 { top: -50px; left:  10px; }
+.sparkle.s3 { top: -35px; left:  50px; }
+.sparkle.s4 { top:  10px; left: -55px; }
+.sparkle.s5 { top:  20px; left:  50px; }
+.sparkle.s6 { top:  50px; left:  -5px; }
