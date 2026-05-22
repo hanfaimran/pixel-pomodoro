@@ -412,28 +412,4 @@ width: 1px;
 height: 1px;
 }
 
-body.mode-break .cat-eye-left,
-body.mode-break .cat-eye-right {
-width: 2px;
-height: 1px;
-}
-body.mode-focus .cat-eye-left,
-body.mode-focus .cat-eye-right {
-animation: cat-blink 4s infinite;
-transform-origin: center;
-}
 
-body.mode-focus .pixel-cat {
-animation: cat-float 2.8s ease-in-out infinite;
-}
-
-body.mode-break .cat-eye-left,
-body.mode-break .cat-eye-right {
-width: 2px;
-height: 1px;
-}
-
-body.mode-break .pixel-cat {
-transform: translateY(2px);
-opacity: 0.9;
-}
