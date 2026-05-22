@@ -4,7 +4,7 @@ A soft pixel-art Pomodoro timer made for relaxing study sessions to keep you in 
 
 About the project
 
-Pixel Promo is a single-page Pomodoro timer built with vanilla HTML, CSS and JavaScript. I wanted it to feel calm, playful and handcrafted instead of looking like a typical productivity dashboard, therefore the cat.
+Pixel Pomodoro is a single-page Pomodoro timer built with vanilla HTML, CSS and JavaScript. I wanted it to feel calm, playful and handcrafted instead of looking like a typical productivity dashboard, therefore the cat.
 
 The app uses soft colors, pixel-inspired visuals, small animations and a companion cat to keep you motivated, its like a study buddy :)
 
